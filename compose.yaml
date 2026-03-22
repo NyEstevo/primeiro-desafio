@@ -1,0 +1,45 @@
+services:
+  # Aplicação Python
+  app:
+    build: .
+    container_name: meu_app
+    ports:
+      - "5000:5000"
+    environment:
+      # Corrigido: Usando a sintaxe ${VAR} para injetar os valores do .env
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+    working_dir: /app
+
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: meu_banco  # Adicionado para facilitar o acesso
+    environment:
+      # Corrigido: Aqui é onde o banco é criado com seus dados
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # pgAdmin
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: meu_pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@example.org
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

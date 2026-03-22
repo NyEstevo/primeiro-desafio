@@ -1,0 +1,8 @@
+# Ambientes e Segredos
+.env
+.env.local
+.env.testing
+
+# Pastas de dependências e dados do Docker
+node_modules/
+postgres_data/
