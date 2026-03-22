@@ -10,7 +10,12 @@ DB_PASS = os.getenv("DB_PASSWORD")
 DB_HOST = os.getenv("DB_HOST", "db")
 
 # Configuração do banco de dados
-app.config['SQLALCHEMY_DATABASE_URI'] = f'postgresql://{DB_USER}:{DB_PASS}@{DB_HOST}:5432/{DB_NAME}'
+app.config['SQLALCHEMY_DATABASE_URI'] = (
+    f'postgresql://{DB_USER}:{DB_PASS}@{DB_HOST}:5432/{DB_NAME}'
+)
+
+print("DB URI:", app.config["SQLALCHEMY_DATABASE_URI"])
+
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)

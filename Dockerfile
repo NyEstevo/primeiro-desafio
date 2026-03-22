@@ -13,10 +13,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar código da aplicação
-COPY . .
+COPY app/ ./app/
 
 # Expor porta
 EXPOSE 5000
 
 # Comando para executar a aplicação
-CMD ["python", "app.py"]
+CMD ["python", "app/app.py"]
