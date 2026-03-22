@@ -40,6 +40,11 @@ node test-db.js
   - Email: admin@example.org
   - Senha: admin
 
+# Exemplos de configuração do PGADMIN
+![Nome da Conexão](/.github/nomedoconexao.png)
+
+![Configurações de Conexão](/.github/nomedoconexao.png)
+
 ## Configuração do pgAdmin
 
 1. Acesse http://localhost:8080
